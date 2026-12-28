@@ -1,0 +1,31 @@
+{
+  "name": "wrma-fajr",
+  "version": "1.0.0",
+  "description": "Fajr competition for the White Rock Muslim Association",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "test": "node test/run.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  },
+  "private": true,
+  "type": "module",
+  "cloudflare": {
+    "bindings": {
+      "PEPPER": {
+        "description": "Protects PINs and phone numbers. Type **at least 32 random letters and numbers**, and save it in a password manager. Never change it later."
+      },
+      "ADMIN_PASSWORD": {
+        "description": "What you type to open the admin page. **At least 14 characters**, and not one you use anywhere else."
+      },
+      "DB": {
+        "description": "Where sign-ups and check-ins are kept."
+      }
+    }
+  }
+}

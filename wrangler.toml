@@ -1,0 +1,26 @@
+name = "wrma-fajr"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "wrma-fajr"
+database_id = "00000000-0000-0000-0000-000000000000" # Cloudflare fills this in
+
+# Every hour: pull WRMA's Fajr iqamah for the next two weeks and clear out old sessions.
+[triggers]
+crons = ["17 * * * *"]
+
+[vars]
+SEASON_START = "2027-01-08"
+SEASON_END = "2027-02-07"      # the last Fajr before Ramadan (expected Feb 8)
+MASJIDAL_ID = "wLVzqqLJ"       # WRMA on Masjidal / Athan+
+UTC_OFFSET_MINUTES = "-420"    # BC time, the same all year
+
+# PEPPER and ADMIN_PASSWORD are secrets. Never put them in this file. See README.md.
